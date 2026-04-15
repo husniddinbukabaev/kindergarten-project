@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-5">
+    <h1 class="mb-4 text-center">Taom Tarqatish</h1>
+
+    <form method="post">
+        {% csrf_token %}
+        <div class="mb-3">
+            <label for="mealSelect" class="form-label">Taomni tanlang</label>
+            <select class="form-select" id="mealSelect" name="meal_id" required>
+                <option value="" disabled selected>Taomni tanlang...</option>
+                {% for meal in meals %}
+                    <option value="{{ meal.id }}">{{ meal.name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label for="quantity" class="form-label">Miqdori (porsiya)</label>
+            <input type="number" class="form-control" id="quantity" name="quantity" required />
+        </div>
+
+        <div class="mb-3">
+            <label for="date" class="form-label">Sana</label>
+            <input type="date" class="form-control" id="date" name="date" required />
+        </div>
+
+        <button type="submit" class="btn btn-primary">Tarqatish</button>
+    </form>
+</div>
+{% endblock %}

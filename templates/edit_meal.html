@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-4">
+  <div class="card shadow">
+    <div class="card-header"><h3>Edit Meal</h3></div>
+    <div class="card-body">
+      <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn btn-primary">Update</button>
+        <a href="{% url 'meals:meals' %}" class="btn btn-secondary">Back</a>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

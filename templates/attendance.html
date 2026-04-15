@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Davomat</h2>
+
+<form method="POST">
+  {% csrf_token %}
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Ism</th>
+        <th>Holati</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for child in children %}
+      <tr>
+        <td>{{ child.first_name }} {{ child.last_name }}</td>
+        <td>
+          <select name="status_{{ child.id }}" class="form-control">
+            <option value="present">Keldi</option>
+            <option value="absent">Kelmagan</option>
+          </select>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <button type="submit" class="btn btn-primary">Saqlash</button>
+</form>
+{% endblock %}
+
+

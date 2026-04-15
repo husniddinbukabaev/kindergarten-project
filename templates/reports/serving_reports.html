@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-5">
+    <h1 class="mb-4 text-center">Taomlar Hisobotlari</h1>
+
+    <table class="table table-bordered table-hover shadow-sm">
+        <thead class="table-warning">
+            <tr>
+                <th>№</th>
+                <th>Taom nomi</th>
+                <th>Sana</th>
+                <th>Tarqatilgan miqdor</th>
+                <th>Izoh</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for serving in servings %}
+            <tr>
+                <td>{{ forloop.counter }}</td>
+                <td>{{ serving.meal.name }}</td>
+                <td>{{ serving.served_at|date:"Y-m-d" }}</td>
+                <td>1 porsiya</td>  
+                <td>{{ serving.portion_size|default:"-" }}</td>
+               
+
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="5" class="text-center">Hech qanday ma’lumot yo‘q</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <div class="mt-4 p-3 bg-light border rounded">
+        <h5>Umumiy ma'lumotlar:</h5>
+        <ul>
+            <li>Jami tarqatilgan porsiyalar: <strong>{{ total_quantity }}</strong></li>
+            <li>Tarqatilgan kunlar soni: <strong>{{ total_days }}</strong></li>
+        </ul>
+    </div>
+</div>
+{% endblock %}

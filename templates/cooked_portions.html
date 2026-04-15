@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container my-5">
+  <h2 class="mb-4 text-success">Cooked Portions</h2>
+  <p class="lead">Total cooked portions served: <strong>480</strong></p>
+  
+  <table class="table table-striped table-hover shadow-sm">
+    <thead class="table-success">
+      <tr>
+        <th>Dish Name</th>
+        <th>Portions Cooked</th>
+        <th>Date</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Chicken Soup</td>
+        <td>120</td>
+        <td>2025-05-30</td>
+      </tr>
+      <tr>
+        <td>Beef Stew</td>
+        <td>150</td>
+        <td>2025-05-30</td>
+      </tr>
+      <tr>
+        <td>Vegetable Pasta</td>
+        <td>210</td>
+        <td>2025-05-30</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+{% endblock %}

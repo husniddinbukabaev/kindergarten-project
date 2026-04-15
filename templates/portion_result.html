@@ -1,0 +1,23 @@
+<!-- templates/meals/portion_result.html -->
+
+<h2>{{ meal.name }} uchun porsiya hisob</h2>
+<p>{{ child_count }} bola uchun</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Mahsulot</th>
+      <th>1 bola uchun (g)</th>
+      <th>Jami (g)</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for item in ingredients %}
+    <tr>
+      <td>{{ item.product }}</td>
+      <td>{{ item.per_child_grams }}</td>
+      <td>{{ item.total_grams }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
